@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Depth one, input width one and hidden width one are allowed. Zero depth and widths are excluded.",
+      "clause": "architecture",
+      "conclusion": "The equality is registered for this full class of finite architectures with unrestricted positive widths.",
+      "definitions": "The width function m gives M_l at index l and D at index zero. Its values beyond L are unused.",
+      "dependencies": "Finite index types represent layers and the real coordinates of the matrices in Section 4.1.",
+      "hypotheses": "Depth and input and hidden widths are positive, following the architecture of Section 4.1.",
+      "nonvacuity": "The width function constantly equal to one satisfies the width condition for any positive depth.",
+      "quantifiers": "Every natural depth and every list of widths through layer L, including the input width, is quantified.",
+      "scope_and_credit": "The architecture comes from the displayed network on pages 21–22 and the general prediction on page 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is excluded. The one-dimensional target whose coordinate is one is admissible.",
+      "clause": "teacher",
+      "conclusion": "The quantified vector is the right-hand side of the realization equation defining the solution fiber.",
+      "definitions": "The teacher is the scalar linear functional with coefficient u_star, represented by its D coordinates.",
+      "dependencies": "The type Fin (m 0) gives exactly D real coordinates and the function type supplies the zero vector.",
+      "hypotheses": "The target vector is nonzero with unrestricted norm and direction, as in Theorem 17.",
+      "nonvacuity": "Every positive input width contains a first basis vector that serves as a nonzero target.",
+      "quantifiers": "For each allowed student architecture the target ranges over every nonzero real input coefficient vector.",
+      "scope_and_credit": "The teacher and nonzero condition come from page 22. This claim is about the explicitly defined fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product starts at the identity. When the depth equals one the realized vector is W_1^T a.",
+      "clause": "fiber",
+      "conclusion": "The recursive product is W_L through W_1. Its transpose applied to a gives W_1^T through W_L^T applied to a.",
+      "definitions": "The dependent sum indexes all matrix entries and the disjoint sum adds the output-vector entries. The resulting cardinality is p.",
+      "dependencies": "Matrix multiplication, transpose and multiplication by a vector use the listed finite index types.",
+      "hypotheses": "Weights and the scalar output projection are real and there are no biases. The loss and sampling assumptions give the population interpretation of the explicit fiber.",
+      "nonvacuity": "Set the first row of W_1 to the target transpose and carry the first coordinate through the remaining layers and output projection.",
+      "quantifiers": "The fiber contains all and exactly the parameter tuples realizing the specified target coefficient.",
+      "scope_and_credit": "The page 21 network, displayed equation (20), parameter count in Theorem 17 and start of its proof agree. The adjacent bias tuple and count in the prose on page 22 conflict with those displays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero the finite product has a single empty tuple of columns. The offset keeps its standard Gaussian law.",
+      "clause": "sampling",
+      "conclusion": "The column span has the Haar law on d-dimensional subspaces and the offset is independent of the span.",
+      "definitions": "A finite product of standard Gaussian column laws and a separate standard Gaussian offset law gives the joint law.",
+      "dependencies": "Definition 1 and footnote 2 justify the Gaussian construction. Lean uses stdGaussian, Measure.pi and Measure.prod.",
+      "hypotheses": "Every draw is centered with identity covariance in the ambient real p-dimensional Euclidean space.",
+      "nonvacuity": "The finite product and the offset define a probability law even in the case of an empty column tuple.",
+      "quantifiers": "For each candidate dimension below p there are d independent Gaussian vectors and an independent offset.",
+      "scope_and_credit": "The law comes from page 5. The effect of other distributions is a separate question in Remark 6(iii).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty column span gives the singleton containing g at dimension zero. Full dimension gives the entire space.",
+      "clause": "planes",
+      "conclusion": "V_d is the sampled column span translated by g below p, and it is the whole parameter space at p.",
+      "definitions": "Below dimension p, membership means x minus the offset lies in the sampled column span. Projecting the offset orthogonally off the span gives the same affine set.",
+      "dependencies": "Lean uses Submodule.span of the column range and Set.univ at the cardinality of the coordinate type.",
+      "hypotheses": "The Gaussian columns have rank d almost surely for d below p, which gives the plane dimension in the source law.",
+      "nonvacuity": "Each sample gives a nonempty affine set, since the translated span contains the offset itself.",
+      "quantifiers": "At each dimension from zero to p each sample gives one affine set, with a constant full-dimensional branch.",
+      "scope_and_credit": "Definition 1 specifies the affine translate and explicitly fixes the full-dimensional endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and p are candidate dimensions. The empty eligible set has infimum equal to top in extended naturals.",
+      "clause": "threshold",
+      "conclusion": "The resulting value is the probability-one dimension threshold of equation (3), with infinity as the empty infimum.",
+      "definitions": "The event is nonempty intersection with the entire fiber. Lean measures this event and takes sInf in extended naturals.",
+      "dependencies": "Equation (3) uses the stated affine-plane law. Lean tests Set.Nonempty under that law within the finite range.",
+      "hypotheses": "The threshold is exactly probability one. Measurability follows by expressing the event as a countable union of closed projections using bounded compact boxes of coefficients for the column span.",
+      "nonvacuity": "The fiber is nonempty in the stated architecture, so the full-dimensional plane hits it with probability one.",
+      "quantifiers": "The infimum ranges over the integers from zero to p that satisfy the probability-one hit condition.",
+      "scope_and_credit": "Definitions 1–2 and equation (3) supply this threshold. Remark 6 considers separate robust and expected-loss quantities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal claim includes input dimension one. Figure 3 gives numerical evidence at input dimension twenty for three selected depths.",
+      "clause": "equality",
+      "conclusion": "The frozen proposition registers the positive equality. The fixed TrureTuring result proves its logical negation.",
+      "definitions": "The left side is the probability-one dimension threshold and the right side is the input width embedded in the extended naturals.",
+      "dependencies": "Theorem 17 gives the bounds, equation (20) gives the fiber and the fixed upstream declaration uses the same quantified definitions.",
+      "hypotheses": "The preceding clauses fix the bias-free scalar-output fiber and the Gaussian plane model, including both endpoint dimensions.",
+      "nonvacuity": "The fixed refutation instantiates depth, widths and target with one and finds that the threshold is at least two.",
+      "quantifiers": "The proposed equality ranges over all positive depths, positive widths including D, and all nonzero targets.",
+      "scope_and_credit": "The five paper authors collectively state the numerical prediction after Proposition 19. The subsequent formal disproof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e17f4aad964266a03b854e25968a1c46491c6be66c5a74a8972cdff99c1e509",
+  "repository": "lean4human/L4H-20261210-051553-82A8-DeepLinearIntrinsicDimensionEqualsInputDimension",
+  "reviewer_operation": "site-review-3E0rVXV1xQe24k_SunD7xnvrCXQB-N2jKJkFwOZ1_7c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the architecture, all nonzero targets, the full bias-free scalar polynomial fiber, the Gaussian sampling law, both endpoint dimensions, the probability-one infimum and the universal equality. The network display on page 21, equation (20), Theorem 17 and its proof consistently specify the bias-free fiber and count, resolving the inconsistent bias tuple in the surrounding prose. The prediction and source bounds are attributed to the paper authors, and the later disproof to the fixed TrureTuring theorem.",
+  "source_digest": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e",
+  "target_id": "proposition"
+}
