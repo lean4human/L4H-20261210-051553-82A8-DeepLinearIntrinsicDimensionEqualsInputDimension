@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-051553-82A8-DeepLinearIntrinsicDimensionEqualsInputDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $L\\ge 1$ be an integer and let $M_0=D,M_1,\\ldots,M_L$ be positive integers. For any nonzero $u_\\star\\in\\mathbb{R}^D$, consider the bias-free, scalar-output network $x\\mapsto a^\\top W_L\\cdots W_1x$ and its solution set\n$$\n\\Theta=\\{(W_1,\\ldots,W_L,a)\\in\\mathbb{R}^p:W_1^\\top\\cdots W_L^\\top a=u_\\star\\},\n\\qquad p=\\sum_{\\ell=1}^L M_\\ell M_{\\ell-1}+M_L,\n$$\nwhere $W_\\ell\\in\\mathbb{R}^{M_\\ell\\times M_{\\ell-1}}$ and $a\\in\\mathbb{R}^{M_L}$. Identify the parameters with $\\mathbb{R}^p$ by their entries.\n\nFor each integer $0\\le d<p$, draw $g,v_1,\\ldots,v_d$ independently from $\\mathcal{N}(0,I_p)$ and set $V_d=g+\\operatorname{span}_{\\mathbb{R}}\\{v_1,\\ldots,v_d\\}$. Thus $V_0=\\{g\\}$. Set $V_p=\\mathbb{R}^p$. As in the paper, define\n$$\nd_{\\mathrm{int}}(\\Theta)=\\inf\\{d\\in\\{0,\\ldots,p\\}:\\Pr[V_d\\cap\\Theta\\ne\\varnothing]=1\\},\n$$\nwith $\\inf\\varnothing=+\\infty$.\n\nIs $d_{\\mathrm{int}}(\\Theta)=D$ for every such depth, architecture, and nonzero target?",
+          "title": "Is the Intrinsic Dimension of a Deep Linear Network’s Solution Set Its Input Dimension?",
+          "value": "The question asks whether the manifold codimension $D$ from Theorem 17 also gives the threshold for almost-sure intersection of the full solution set with a random affine plane."
+        },
+        "zh": {
+          "statement": "设 $L\\ge 1$ 为整数，$M_0=D,M_1,\\ldots,M_L$ 均为正整数。对任意非零向量 $u_\\star\\in\\mathbb{R}^D$，考虑无偏置、标量输出的网络 $x\\mapsto a^\\top W_L\\cdots W_1x$ 及其解集\n$$\n\\Theta=\\{(W_1,\\ldots,W_L,a)\\in\\mathbb{R}^p:W_1^\\top\\cdots W_L^\\top a=u_\\star\\},\n\\qquad p=\\sum_{\\ell=1}^L M_\\ell M_{\\ell-1}+M_L,\n$$\n其中 $W_\\ell\\in\\mathbb{R}^{M_\\ell\\times M_{\\ell-1}}$，$a\\in\\mathbb{R}^{M_L}$。按各矩阵和向量的分量将参数空间识别为 $\\mathbb{R}^p$。\n\n对每个整数 $0\\le d<p$，从 $\\mathcal{N}(0,I_p)$ 独立抽取 $g,v_1,\\ldots,v_d$，并令 $V_d=g+\\operatorname{span}_{\\mathbb{R}}\\{v_1,\\ldots,v_d\\}$。因此 $V_0=\\{g\\}$。另令 $V_p=\\mathbb{R}^p$。按原文定义\n$$\nd_{\\mathrm{int}}(\\Theta)=\\inf\\{d\\in\\{0,\\ldots,p\\}:\\Pr[V_d\\cap\\Theta\\ne\\varnothing]=1\\},\n$$\n约定 $\\inf\\varnothing=+\\infty$。\n\n对任意这样的深度、网络宽度及非零目标向量，是否都有 $d_{\\mathrm{int}}(\\Theta)=D$？",
+          "title": "深度线性网络解集的内在维数是否等于输入维数？",
+          "value": "该问题询问定理 17 给出的流形余维 $D$ 是否也等于随机仿射平面几乎必然命中整个解集所需的维数阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ernesto Araya",
+          "Gitta Kutyniok",
+          "Weilin Li",
+          "Johannes Maly",
+          "Manjot Singh"
+        ],
+        "locator": "arXiv:2610.39674v1, §4.1, p. 23, paragraph after Proposition 19 beginning “There are two interesting insights”. Definitions 1–2 and equation (3) on p. 5 specify the random plane and threshold. Equation (20) and Theorem 17 on p. 22 specify the solution set.",
+        "path": "README.md",
+        "prior_credit": "Araya, Kutyniok, Li, Maly, and Singh stated the prediction in §4.1. Their Theorem 17 establishes lower and upper bounds. TrureTuring’s cited Lean theorem refutes the universal equality under the paper’s Gaussian model.",
+        "revision": "374614b5af739317261aed59cb0d2157649b2d44",
+        "sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e"
+      },
+      "state": "preparing",
+      "target_digest": "41f164155d1fad30de5dc9693f402d57de0cdc050295b79f2032bcb6288a6dee"
+    }
+  }
 }
