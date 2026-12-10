@@ -24,6 +24,30 @@
           "value": "该问题询问定理 17 给出的流形余维 $D$ 是否也等于随机仿射平面几乎必然命中整个解集所需的维数阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero corresponds to a random point and dimension p to the full space. Depth and widths can equal one. An empty dimension set has infimum top in extended naturals.",
+        "correspondence": {
+          "conclusion": "The almost-sure intersection threshold equals the input dimension for every listed depth, width list and nonzero target. The fixed TrureTuring result proves the negation of this equality.",
+          "correspondence": "The finite layer indices, ordered matrix product, independent Gaussian draws, endpoint planes and exact hit threshold agree across the paper, manuscript and Lean proposition.",
+          "definitions": "Equation (20) and the proof of Theorem 17 fix the bias-free matrix-product fiber and parameter count. Footnote 2 of Definition 1 gives the Gaussian column representation.",
+          "hypotheses": "The geometric claim uses positive integer depth and widths, scalar real output and a nonzero input coefficient vector. The loss condition and sampling assumptions justify the population interpretation of the given fiber.",
+          "reviewer": "site-review-3E0rVXV1xQe24k_SunD7xnvrCXQB-N2jKJkFwOZ1_7c",
+          "scope": "This exact geometric prediction uses the specified Gaussian plane law and bias-free scalar fiber. Figure 3 reports a finite loss tolerance, and the deep ReLU and alternative-law problems have different hypotheses.",
+          "source_statement": "Section 4.1, p. 23 after Proposition 19, predicts equality to the input dimension across widths and depths. The fiber is on pp. 21–22 and the random-plane threshold is on p. 5."
+        },
+        "dependencies": "Definitions 1–2, footnote 2, equation (3), the network display on page 21, equation (20), Theorem 17 and the paragraph after Proposition 19 give the mathematical content of the target.",
+        "domains": "The parameter space has one real coordinate per weight entry and output-vector entry, and the teacher coefficient vector has D real coordinates.",
+        "evidence": {
+          "audit_sha256": "012d3613eee58176dfb4aa7ebbe95903efd27cb8e2dd3bbf7ec5ed5f3904d36d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2e17f4aad964266a03b854e25968a1c46491c6be66c5a74a8972cdff99c1e509"
+        },
+        "nonvacuity": "The first neuron in each positive-width layer can carry any given target to the output. Thus each admissible fiber is nonempty and the full-dimensional plane hits it.",
+        "preparer": "site-publication-374614b5af739317261aed59cb0d2157649b2d44",
+        "reviewer": "site-review-3E0rVXV1xQe24k_SunD7xnvrCXQB-N2jKJkFwOZ1_7c",
+        "source_sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e",
+        "target_digest": "41f164155d1fad30de5dc9693f402d57de0cdc050295b79f2032bcb6288a6dee"
+      },
       "source": {
         "authors": [
           "Ernesto Araya",
@@ -38,7 +62,7 @@
         "revision": "374614b5af739317261aed59cb0d2157649b2d44",
         "sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41f164155d1fad30de5dc9693f402d57de0cdc050295b79f2032bcb6288a6dee"
     }
   }
