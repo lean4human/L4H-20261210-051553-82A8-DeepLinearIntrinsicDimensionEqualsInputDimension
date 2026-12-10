@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L\\ge 1$ be an integer and let $M_0=D,M_1,\\ldots,M_L$ be positive integers.",
+      "id": "architecture",
+      "lean_fragment": "∀ (L : ℕ) (m : ℕ → ℕ), 1 ≤ L → (∀ l : ℕ, l ≤ L → 1 ≤ m l) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any nonzero $u_\\star\\in\\mathbb{R}^D$",
+      "id": "teacher",
+      "lean_fragment": "∀ u : Fin (m 0) → ℝ, u ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the bias-free, scalar-output network $x\\mapsto a^\\top W_L\\cdots W_1x$ and its solution set\n$$\n\\Theta=\\{(W_1,\\ldots,W_L,a)\\in\\mathbb{R}^p:W_1^\\top\\cdots W_L^\\top a=u_\\star\\},\n\\qquad p=\\sum_{\\ell=1}^L M_\\ell M_{\\ell-1}+M_L,\n$$\nwhere $W_\\ell\\in\\mathbb{R}^{M_\\ell\\times M_{\\ell-1}}$ and $a\\in\\mathbb{R}^{M_L}$. Identify the parameters with $\\mathbb{R}^p$ by their entries.",
+      "id": "fiber",
+      "lean_fragment": "noncomputable def deepLinearWeight {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) (l : ℕ)\n    : Matrix (Fin (m (l + 1))) (Fin (m l)) ℝ :=\n  fun i j => if h : l < L then θ (Sum.inl ⟨⟨l, h⟩, (i, j)⟩) else 0\n\n/-- W_l ... W_1, with the identity at l = 0. -/\nnoncomputable def deepLinearWeightProduct {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) :\n    (l : ℕ) → Matrix (Fin (m l)) (Fin (m 0)) ℝ\n  | 0 => 1\n  | l + 1 => deepLinearWeight θ l * deepLinearWeightProduct θ l\n\n/-- W_1^T ... W_L^T a, using the transpose of the ordered matrix product. -/\nnoncomputable def deepLinearRealization {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) : Fin (m 0) → ℝ :=\n  (deepLinearWeightProduct θ L).transpose.mulVec (fun i => θ (Sum.inr i))\n\n/-- Equation (20), as an explicit polynomial fiber. -/\nnoncomputable def deepLinearSolutionSet {L : ℕ} {m : ℕ → ℕ} (u : Fin (m 0) → ℝ) :\n    Set (EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) :=\n  {θ | deepLinearRealization θ = u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $0\\le d<p$, draw $g,v_1,\\ldots,v_d$ independently from $\\mathcal{N}(0,I_p)$",
+      "id": "sampling",
+      "lean_fragment": "noncomputable def deepLinearSampleLaw (ι : Type) [Fintype ι] (d : ℕ) :\n    Measure ((Fin d → EuclideanSpace ℝ ι) × EuclideanSpace ℝ ι) :=\n  (Measure.pi (fun _ : Fin d => stdGaussian (EuclideanSpace ℝ ι))).prod (stdGaussian (EuclideanSpace ℝ ι))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "set $V_d=g+\\operatorname{span}_{\\mathbb{R}}\\{v_1,\\ldots,v_d\\}$. Thus $V_0=\\{g\\}$. Set $V_p=\\mathbb{R}^p$.",
+      "id": "planes",
+      "lean_fragment": "noncomputable def deepLinearAffinePlane {ι : Type} [Fintype ι] (d : ℕ)\n    (z : (Fin d → EuclideanSpace ℝ ι) × EuclideanSpace ℝ ι) : Set (EuclideanSpace ℝ ι) :=\n  if d = Fintype.card ι then Set.univ\n  else {x | x - z.2 ∈ Submodule.span ℝ (Set.range z.1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As in the paper, define\n$$\nd_{\\mathrm{int}}(\\Theta)=\\inf\\{d\\in\\{0,\\ldots,p\\}:\\Pr[V_d\\cap\\Theta\\ne\\varnothing]=1\\},\n$$\nwith $\\inf\\varnothing=+\\infty$.",
+      "id": "threshold",
+      "lean_fragment": "noncomputable def deepLinearIntrinsicDimension {ι : Type} [Fintype ι] (Θ : Set (EuclideanSpace ℝ ι)) : ℕ∞ :=\n  sInf {n | ∃ d : ℕ, d ≤ Fintype.card ι ∧ n = (d : ℕ∞) ∧\n    deepLinearSampleLaw ι d {z | (deepLinearAffinePlane d z ∩ Θ).Nonempty} = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $d_{\\mathrm{int}}(\\Theta)=D$ for every such depth, architecture, and nonzero target?",
+      "id": "equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (L : ℕ) (m : ℕ → ℕ), 1 ≤ L → (∀ l : ℕ, l ≤ L → 1 ≤ m l) →\n    ∀ u : Fin (m 0) → ℝ, u ≠ 0 →\n      deepLinearIntrinsicDimension (deepLinearSolutionSet (L := L) u) = (m 0 : ℕ∞)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-374614b5af739317261aed59cb0d2157649b2d44",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the bias-free scalar-output solution fiber, the Gaussian affine-plane law with its endpoint dimensions, and the universally quantified equality. A formal refutation establishes the negation of this proposition.",
+      "credit": "Ernesto Araya, Gitta Kutyniok, Weilin Li, Johannes Maly and Manjot Singh state the prediction after Proposition 19 in arXiv:2610.39674v1. The fixed TrureTuring declaration is the subsequent formal refutation.",
+      "motivation": "Theorem 17 bounds the almost-sure intersection threshold of a deep linear solution set. The authors observed a sharp numerical transition near the input dimension and predicted that it is the exact threshold across widths and depths.",
+      "statement": "Let $L\\ge 1$ be an integer and let $M_0=D,M_1,\\ldots,M_L$ be positive integers. For any nonzero $u_\\star\\in\\mathbb{R}^D$, consider the bias-free, scalar-output network $x\\mapsto a^\\top W_L\\cdots W_1x$ and its solution set\n$$\n\\Theta=\\{(W_1,\\ldots,W_L,a)\\in\\mathbb{R}^p:W_1^\\top\\cdots W_L^\\top a=u_\\star\\},\n\\qquad p=\\sum_{\\ell=1}^L M_\\ell M_{\\ell-1}+M_L,\n$$\nwhere $W_\\ell\\in\\mathbb{R}^{M_\\ell\\times M_{\\ell-1}}$ and $a\\in\\mathbb{R}^{M_L}$. Identify the parameters with $\\mathbb{R}^p$ by their entries.\n\nFor each integer $0\\le d<p$, draw $g,v_1,\\ldots,v_d$ independently from $\\mathcal{N}(0,I_p)$ and set $V_d=g+\\operatorname{span}_{\\mathbb{R}}\\{v_1,\\ldots,v_d\\}$. Thus $V_0=\\{g\\}$. Set $V_p=\\mathbb{R}^p$. As in the paper, define\n$$\nd_{\\mathrm{int}}(\\Theta)=\\inf\\{d\\in\\{0,\\ldots,p\\}:\\Pr[V_d\\cap\\Theta\\ne\\varnothing]=1\\},\n$$\nwith $\\inf\\varnothing=+\\infty$.\n\nIs $d_{\\mathrm{int}}(\\Theta)=D$ for every such depth, architecture, and nonzero target?",
+      "title": "Is the Intrinsic Dimension of a Deep Linear Network’s Solution Set Its Input Dimension?"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了无偏置标量网络的解集、高斯仿射平面分布及其零维和满维情形，并登记全称等式。固定上游声明的结论是该全称等式的否定。",
+      "credit": "Ernesto Araya、Gitta Kutyniok、Weilin Li、Johannes Maly 和 Manjot Singh 在 arXiv:2610.39674v1 第 4.1 节命题 19 后提出预测。后续形式化否证归于固定提交中的 TrureTuring 声明。",
+      "motivation": "定理 17 给出深度线性网络解集几乎必然被随机仿射平面命中的维数上下界。作者在数值实验中观察到输入维数附近的明显转折，并推测该维数对所有深度和宽度都是精确阈值。",
+      "statement": "设 $L\\ge 1$ 为整数，$M_0=D,M_1,\\ldots,M_L$ 均为正整数。对任意非零向量 $u_\\star\\in\\mathbb{R}^D$，考虑无偏置、标量输出的网络 $x\\mapsto a^\\top W_L\\cdots W_1x$ 及其解集\n$$\n\\Theta=\\{(W_1,\\ldots,W_L,a)\\in\\mathbb{R}^p:W_1^\\top\\cdots W_L^\\top a=u_\\star\\},\n\\qquad p=\\sum_{\\ell=1}^L M_\\ell M_{\\ell-1}+M_L,\n$$\n其中 $W_\\ell\\in\\mathbb{R}^{M_\\ell\\times M_{\\ell-1}}$，$a\\in\\mathbb{R}^{M_L}$。按各矩阵和向量的分量将参数空间识别为 $\\mathbb{R}^p$。\n\n对每个整数 $0\\le d<p$，从 $\\mathcal{N}(0,I_p)$ 独立抽取 $g,v_1,\\ldots,v_d$，并令 $V_d=g+\\operatorname{span}_{\\mathbb{R}}\\{v_1,\\ldots,v_d\\}$。因此 $V_0=\\{g\\}$。另令 $V_p=\\mathbb{R}^p$。按原文定义\n$$\nd_{\\mathrm{int}}(\\Theta)=\\inf\\{d\\in\\{0,\\ldots,p\\}:\\Pr[V_d\\cap\\Theta\\ne\\varnothing]=1\\},\n$$\n约定 $\\inf\\varnothing=+\\infty$。\n\n对任意这样的深度、网络宽度及非零目标向量，是否都有 $d_{\\mathrm{int}}(\\Theta)=D$？",
+      "title": "深度线性网络解集的内在维数是否等于输入维数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051553-82A8-DeepLinearIntrinsicDimensionEqualsInputDimension",
+  "review_scope": {
+    "boundary_cases": "Dimension zero corresponds to a random point and dimension p to the full space. Depth and widths can equal one. An empty dimension set has infimum top in extended naturals.",
+    "correspondence": {
+      "conclusion": "The almost-sure intersection threshold equals the input dimension for every listed depth, width list and nonzero target. The fixed TrureTuring result proves the negation of this equality.",
+      "correspondence": "The finite layer indices, ordered matrix product, independent Gaussian draws, endpoint planes and exact hit threshold agree across the paper, manuscript and Lean proposition.",
+      "definitions": "Equation (20) and the proof of Theorem 17 fix the bias-free matrix-product fiber and parameter count. Footnote 2 of Definition 1 gives the Gaussian column representation.",
+      "hypotheses": "The geometric claim uses positive integer depth and widths, scalar real output and a nonzero input coefficient vector. The loss condition and sampling assumptions justify the population interpretation of the given fiber.",
+      "reviewer": "site-review-3E0rVXV1xQe24k_SunD7xnvrCXQB-N2jKJkFwOZ1_7c",
+      "scope": "This exact geometric prediction uses the specified Gaussian plane law and bias-free scalar fiber. Figure 3 reports a finite loss tolerance, and the deep ReLU and alternative-law problems have different hypotheses.",
+      "source_statement": "Section 4.1, p. 23 after Proposition 19, predicts equality to the input dimension across widths and depths. The fiber is on pp. 21–22 and the random-plane threshold is on p. 5."
+    },
+    "dependencies": "Definitions 1–2, footnote 2, equation (3), the network display on page 21, equation (20), Theorem 17 and the paragraph after Proposition 19 give the mathematical content of the target.",
+    "domains": "The parameter space has one real coordinate per weight entry and output-vector entry, and the teacher coefficient vector has D real coordinates.",
+    "nonvacuity": "The first neuron in each positive-width layer can carry any given target to the output. Thus each admissible fiber is nonempty and the full-dimensional plane hits it.",
+    "preparer": "site-publication-374614b5af739317261aed59cb0d2157649b2d44",
+    "reviewer": "site-review-3E0rVXV1xQe24k_SunD7xnvrCXQB-N2jKJkFwOZ1_7c",
+    "source_sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e",
+    "target_digest": "41f164155d1fad30de5dc9693f402d57de0cdc050295b79f2032bcb6288a6dee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ernesto Araya",
+      "Gitta Kutyniok",
+      "Weilin Li",
+      "Johannes Maly",
+      "Manjot Singh"
+    ],
+    "locator": "arXiv:2610.39674v1, §4.1, p. 23, paragraph after Proposition 19 beginning “There are two interesting insights”. Definitions 1–2 and equation (3) on p. 5 specify the random plane and threshold. Equation (20) and Theorem 17 on p. 22 specify the solution set.",
+    "path": "README.md",
+    "prior_credit": "Araya, Kutyniok, Li, Maly, and Singh stated the prediction in §4.1. Their Theorem 17 establishes lower and upper bounds. TrureTuring’s cited Lean theorem refutes the universal equality under the paper’s Gaussian model.",
+    "revision": "374614b5af739317261aed59cb0d2157649b2d44",
+    "sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e"
+  },
+  "source_digest": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e",
+  "sources": {
+    "README.md": {
+      "sha256": "83b903f445c89ee33d6fd418ee242bde53b16a41feaf90c1f1da41936759119e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Distributions.Gaussian.Multivariate\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators\n\n/-- Independent standard Gaussian columns and an independent standard Gaussian offset. -/\nnoncomputable def deepLinearSampleLaw (ι : Type) [Fintype ι] (d : ℕ) :\n    Measure ((Fin d → EuclideanSpace ℝ ι) × EuclideanSpace ℝ ι) :=\n  (Measure.pi (fun _ : Fin d => stdGaussian (EuclideanSpace ℝ ι))).prod (stdGaussian (EuclideanSpace ℝ ι))\n\n/-- The source's random affine d-plane, using its equivalent Gaussian column generator. -/\nnoncomputable def deepLinearAffinePlane {ι : Type} [Fintype ι] (d : ℕ)\n    (z : (Fin d → EuclideanSpace ℝ ι) × EuclideanSpace ℝ ι) : Set (EuclideanSpace ℝ ι) :=\n  if d = Fintype.card ι then Set.univ\n  else {x | x - z.2 ∈ Submodule.span ℝ (Set.range z.1)}\n\n/-- Equation (3); the empty infimum is infinity, and only dimensions 0 through p occur. -/\nnoncomputable def deepLinearIntrinsicDimension {ι : Type} [Fintype ι] (Θ : Set (EuclideanSpace ℝ ι)) : ℕ∞ :=\n  sInf {n | ∃ d : ℕ, d ≤ Fintype.card ι ∧ n = (d : ℕ∞) ∧\n    deepLinearSampleLaw ι d {z | (deepLinearAffinePlane d z ∩ Θ).Nonempty} = 1}\n\n/-- W_(l+1), with zero only at unused indices l >= L. -/\nnoncomputable def deepLinearWeight {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) (l : ℕ)\n    : Matrix (Fin (m (l + 1))) (Fin (m l)) ℝ :=\n  fun i j => if h : l < L then θ (Sum.inl ⟨⟨l, h⟩, (i, j)⟩) else 0\n\n/-- W_l ... W_1, with the identity at l = 0. -/\nnoncomputable def deepLinearWeightProduct {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) :\n    (l : ℕ) → Matrix (Fin (m l)) (Fin (m 0)) ℝ\n  | 0 => 1\n  | l + 1 => deepLinearWeight θ l * deepLinearWeightProduct θ l\n\n/-- W_1^T ... W_L^T a, using the transpose of the ordered matrix product. -/\nnoncomputable def deepLinearRealization {L : ℕ} {m : ℕ → ℕ}\n    (θ : EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) : Fin (m 0) → ℝ :=\n  (deepLinearWeightProduct θ L).transpose.mulVec (fun i => θ (Sum.inr i))\n\n/-- Equation (20), as an explicit polynomial fiber. -/\nnoncomputable def deepLinearSolutionSet {L : ℕ} {m : ℕ → ℕ} (u : Fin (m 0) → ℝ) :\n    Set (EuclideanSpace ℝ ((Σ l : Fin L, Fin (m (l.val + 1)) × Fin (m l.val)) ⊕ Fin (m L))) :=\n  {θ | deepLinearRealization θ = u}\n\n/-- The predicted equality for every positive depth, input dimension, and width. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : ℕ) (m : ℕ → ℕ), 1 ≤ L → (∀ l : ℕ, l ≤ L → 1 ≤ m l) →\n    ∀ u : Fin (m 0) → ℝ, u ≠ 0 →\n      deepLinearIntrinsicDimension (deepLinearSolutionSet (L := L) u) = (m 0 : ℕ∞)\n",
+    "state": "preparing",
+    "target_digest": "41f164155d1fad30de5dc9693f402d57de0cdc050295b79f2032bcb6288a6dee"
+  },
+  "target_id": "proposition"
+}
